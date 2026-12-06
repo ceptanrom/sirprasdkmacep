@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## SIPRAS architecture
+- Keep reusable SIPRAS views and validation in `src/features/sipras`; leaf routes own page metadata so navigation stays typed and shareable.
+- Read and mutate application data through authenticated server functions with RLS, with separate role checks for writes; never trust UI permissions.
+- Keep dashboard aggregates in a security-invoker database function and paginate list/export reads so totals do not stop at the API row cap.
+- Serve optional uploaded photos from private storage using signed URLs; store object paths, not expiring URLs.

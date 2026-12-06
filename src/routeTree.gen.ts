@@ -10,33 +10,144 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedInventarisRouteImport } from './routes/_authenticated/inventaris'
+import { Route as AuthenticatedKategoriRouteImport } from './routes/_authenticated/kategori'
+import { Route as AuthenticatedLaporanRouteImport } from './routes/_authenticated/laporan'
+import { Route as AuthenticatedLokasiRouteImport } from './routes/_authenticated/lokasi'
+import { Route as AuthenticatedPemeliharaanRouteImport } from './routes/_authenticated/pemeliharaan'
+import { Route as AuthenticatedPengaturanRouteImport } from './routes/_authenticated/pengaturan'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedInventarisRoute = AuthenticatedInventarisRouteImport.update({
+  id: '/inventaris',
+  path: '/inventaris',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedKategoriRoute = AuthenticatedKategoriRouteImport.update({
+  id: '/kategori',
+  path: '/kategori',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLaporanRoute = AuthenticatedLaporanRouteImport.update({
+  id: '/laporan',
+  path: '/laporan',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedLokasiRoute = AuthenticatedLokasiRouteImport.update({
+  id: '/lokasi',
+  path: '/lokasi',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPemeliharaanRoute =
+  AuthenticatedPemeliharaanRouteImport.update({
+    id: '/pemeliharaan',
+    path: '/pemeliharaan',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPengaturanRoute = AuthenticatedPengaturanRouteImport.update({
+  id: '/pengaturan',
+  path: '/pengaturan',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/inventaris': typeof AuthenticatedInventarisRoute
+  '/kategori': typeof AuthenticatedKategoriRoute
+  '/laporan': typeof AuthenticatedLaporanRoute
+  '/lokasi': typeof AuthenticatedLokasiRoute
+  '/pemeliharaan': typeof AuthenticatedPemeliharaanRoute
+  '/pengaturan': typeof AuthenticatedPengaturanRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/inventaris': typeof AuthenticatedInventarisRoute
+  '/kategori': typeof AuthenticatedKategoriRoute
+  '/laporan': typeof AuthenticatedLaporanRoute
+  '/lokasi': typeof AuthenticatedLokasiRoute
+  '/pemeliharaan': typeof AuthenticatedPemeliharaanRoute
+  '/pengaturan': typeof AuthenticatedPengaturanRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/inventaris': typeof AuthenticatedInventarisRoute
+  '/_authenticated/kategori': typeof AuthenticatedKategoriRoute
+  '/_authenticated/laporan': typeof AuthenticatedLaporanRoute
+  '/_authenticated/lokasi': typeof AuthenticatedLokasiRoute
+  '/_authenticated/pemeliharaan': typeof AuthenticatedPemeliharaanRoute
+  '/_authenticated/pengaturan': typeof AuthenticatedPengaturanRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/inventaris'
+    | '/kategori'
+    | '/laporan'
+    | '/lokasi'
+    | '/pemeliharaan'
+    | '/pengaturan'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/inventaris'
+    | '/kategori'
+    | '/laporan'
+    | '/lokasi'
+    | '/pemeliharaan'
+    | '/pengaturan'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
+    | '/_authenticated/inventaris'
+    | '/_authenticated/kategori'
+    | '/_authenticated/laporan'
+    | '/_authenticated/lokasi'
+    | '/_authenticated/pemeliharaan'
+    | '/_authenticated/pengaturan'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +159,98 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/inventaris': {
+      id: '/_authenticated/inventaris'
+      path: '/inventaris'
+      fullPath: '/inventaris'
+      preLoaderRoute: typeof AuthenticatedInventarisRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/kategori': {
+      id: '/_authenticated/kategori'
+      path: '/kategori'
+      fullPath: '/kategori'
+      preLoaderRoute: typeof AuthenticatedKategoriRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/laporan': {
+      id: '/_authenticated/laporan'
+      path: '/laporan'
+      fullPath: '/laporan'
+      preLoaderRoute: typeof AuthenticatedLaporanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/lokasi': {
+      id: '/_authenticated/lokasi'
+      path: '/lokasi'
+      fullPath: '/lokasi'
+      preLoaderRoute: typeof AuthenticatedLokasiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pemeliharaan': {
+      id: '/_authenticated/pemeliharaan'
+      path: '/pemeliharaan'
+      fullPath: '/pemeliharaan'
+      preLoaderRoute: typeof AuthenticatedPemeliharaanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pengaturan': {
+      id: '/_authenticated/pengaturan'
+      path: '/pengaturan'
+      fullPath: '/pengaturan'
+      preLoaderRoute: typeof AuthenticatedPengaturanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedInventarisRoute: typeof AuthenticatedInventarisRoute
+  AuthenticatedKategoriRoute: typeof AuthenticatedKategoriRoute
+  AuthenticatedLaporanRoute: typeof AuthenticatedLaporanRoute
+  AuthenticatedLokasiRoute: typeof AuthenticatedLokasiRoute
+  AuthenticatedPemeliharaanRoute: typeof AuthenticatedPemeliharaanRoute
+  AuthenticatedPengaturanRoute: typeof AuthenticatedPengaturanRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedInventarisRoute: AuthenticatedInventarisRoute,
+  AuthenticatedKategoriRoute: AuthenticatedKategoriRoute,
+  AuthenticatedLaporanRoute: AuthenticatedLaporanRoute,
+  AuthenticatedLokasiRoute: AuthenticatedLokasiRoute,
+  AuthenticatedPemeliharaanRoute: AuthenticatedPemeliharaanRoute,
+  AuthenticatedPengaturanRoute: AuthenticatedPengaturanRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

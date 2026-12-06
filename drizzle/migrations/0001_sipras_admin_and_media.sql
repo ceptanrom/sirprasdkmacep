@@ -1,0 +1,8 @@
+CREATE TABLE public.admin_emails(email text primary key); GRANT ALL ON public.admin_emails TO service_role; ALTER TABLE public.admin_emails ENABLE ROW LEVEL SECURITY;
+INSERT INTO public.admin_emails(email) VALUES('acepcloud@gmail.com');
+CREATE FUNCTION public.assign_verified_sipras_admin() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN IF new.email_confirmed_at IS NOT NULL AND EXISTS(SELECT 1 FROM public.admin_emails WHERE lower(email)=lower(new.email)) THEN INSERT INTO public.user_roles(user_id,role) VALUES(new.id,'admin') ON CONFLICT DO NOTHING; END IF; RETURN new; END $$;
+CREATE TRIGGER sipras_verified_admin AFTER INSERT OR UPDATE OF email_confirmed_at,email ON auth.users FOR EACH ROW EXECUTE FUNCTION public.assign_verified_sipras_admin();
+INSERT INTO public.user_roles(user_id,role) SELECT u.id,'admin' FROM auth.users u JOIN public.admin_emails a ON lower(u.email)=lower(a.email) WHERE u.email_confirmed_at IS NOT NULL ON CONFLICT DO NOTHING;
+CREATE POLICY sipras_media_read ON storage.objects FOR SELECT TO authenticated USING(bucket_id='sipras-media');
+CREATE POLICY sipras_media_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK(bucket_id='sipras-media' AND (select public.has_role((select auth.uid()),'admin')));
+CREATE POLICY sipras_media_delete ON storage.objects FOR DELETE TO authenticated USING(bucket_id='sipras-media' AND (select public.has_role((select auth.uid()),'admin')));
