@@ -1,9 +1,10 @@
 import {describe,it,expect} from 'vitest';
 import {canManage,inventorySchema,maintenanceSchema,csvText} from '@/features/sipras/schema';
 const valid={code:'INV-001',name:'Meja',category_id:'00000000-0000-4000-8000-000000000001',location_id:'00000000-0000-4000-8000-000000000002',quantity:1,unit:'Unit',condition:'Baik',acquired_on:'2026-12-06',source:'Hibah',responsible:'Petugas',notes:'',photo_url:null};
-describe('SIPRAS rules',()=>{
- it('administrator can manage all data',()=>expect(canManage('admin')).toBe(true));
- it('ordinary user cannot manage data',()=>expect(canManage('user')).toBe(false));
+describe('SIPRAS DKM rules',()=>{
+ it('Ketua can manage all data',()=>expect(canManage('admin')).toBe(true));
+ it('Pengurus can manage all data',()=>expect(canManage('user')).toBe(true));
+ it('an account without a DKM role cannot manage data',()=>expect(canManage('guest')).toBe(false));
  it('requires a nonempty inventory code',()=>expect(inventorySchema.safeParse({...valid,code:' '}).success).toBe(false));
  it('requires positive whole quantities',()=>{expect(inventorySchema.safeParse({...valid,quantity:0}).success).toBe(false);expect(inventorySchema.safeParse({...valid,quantity:1.5}).success).toBe(false);expect(inventorySchema.safeParse(valid).success).toBe(true);});
  it.each(['Baik','Rusak Ringan','Rusak Berat'])('accepts the requested condition %s',condition=>expect(inventorySchema.safeParse({...valid,condition}).success).toBe(true));

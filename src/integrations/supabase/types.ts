@@ -253,6 +253,7 @@ export type Database = {
         Returns: boolean
       }
       inventory_summary: { Args: Record<PropertyKey, never>; Returns: Json }
+      is_dkm_manager: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
       app_role: "admin" | "user"

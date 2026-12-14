@@ -12,7 +12,7 @@ export const inventorySchema = z.object({
 });
 export const namedSchema = z.object({name: z.string().trim().min(1,'Nama wajib diisi').max(150), description:z.string().max(1000)});
 export const maintenanceSchema = z.object({inventory_id:z.string().uuid(),scheduled_on:z.string().regex(/^\d{4}-\d{2}-\d{2}$/), kind:z.string().trim().min(1),condition_before:z.enum(conditions),action:z.string().max(2000),cost:z.coerce.number().min(0),officer:z.string().trim().min(1),status:z.enum(statuses),notes:z.string().max(2000)});
-export function canManage(role:string) { return role === 'admin'; }
+export function canManage(role:string) { return role === 'admin' || role === 'user'; }
 export function csvText(rows:Record<string,unknown>[]) {
  const keys=Object.keys(rows[0] ?? {}); const cell=(v:unknown)=>{ let s=String(v ?? ''); if(/^[=+@\-\t\r]/.test(s)) s="'"+s; return '"'+s.replaceAll('"','""')+'"'; };
  return '\uFEFF'+[keys.map(cell).join(','),...rows.map(r=>keys.map(k=>cell(r[k])).join(','))].join('\r\n');
