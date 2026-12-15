@@ -15,6 +15,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedInventarisRouteImport } from './routes/_authenticated/inventaris'
 import { Route as AuthenticatedKategoriRouteImport } from './routes/_authenticated/kategori'
+import { Route as AuthenticatedKetuaRouteImport } from './routes/_authenticated/ketua'
 import { Route as AuthenticatedLaporanRouteImport } from './routes/_authenticated/laporan'
 import { Route as AuthenticatedLokasiRouteImport } from './routes/_authenticated/lokasi'
 import { Route as AuthenticatedPemeliharaanRouteImport } from './routes/_authenticated/pemeliharaan'
@@ -49,6 +50,11 @@ const AuthenticatedKategoriRoute = AuthenticatedKategoriRouteImport.update({
   path: '/kategori',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedKetuaRoute = AuthenticatedKetuaRouteImport.update({
+  id: '/ketua',
+  path: '/ketua',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedLaporanRoute = AuthenticatedLaporanRouteImport.update({
   id: '/laporan',
   path: '/laporan',
@@ -77,6 +83,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/inventaris': typeof AuthenticatedInventarisRoute
   '/kategori': typeof AuthenticatedKategoriRoute
+  '/ketua': typeof AuthenticatedKetuaRoute
   '/laporan': typeof AuthenticatedLaporanRoute
   '/lokasi': typeof AuthenticatedLokasiRoute
   '/pemeliharaan': typeof AuthenticatedPemeliharaanRoute
@@ -88,6 +95,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/inventaris': typeof AuthenticatedInventarisRoute
   '/kategori': typeof AuthenticatedKategoriRoute
+  '/ketua': typeof AuthenticatedKetuaRoute
   '/laporan': typeof AuthenticatedLaporanRoute
   '/lokasi': typeof AuthenticatedLokasiRoute
   '/pemeliharaan': typeof AuthenticatedPemeliharaanRoute
@@ -101,6 +109,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/inventaris': typeof AuthenticatedInventarisRoute
   '/_authenticated/kategori': typeof AuthenticatedKategoriRoute
+  '/_authenticated/ketua': typeof AuthenticatedKetuaRoute
   '/_authenticated/laporan': typeof AuthenticatedLaporanRoute
   '/_authenticated/lokasi': typeof AuthenticatedLokasiRoute
   '/_authenticated/pemeliharaan': typeof AuthenticatedPemeliharaanRoute
@@ -114,6 +123,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/inventaris'
     | '/kategori'
+    | '/ketua'
     | '/laporan'
     | '/lokasi'
     | '/pemeliharaan'
@@ -125,6 +135,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/inventaris'
     | '/kategori'
+    | '/ketua'
     | '/laporan'
     | '/lokasi'
     | '/pemeliharaan'
@@ -137,6 +148,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/inventaris'
     | '/_authenticated/kategori'
+    | '/_authenticated/ketua'
     | '/_authenticated/laporan'
     | '/_authenticated/lokasi'
     | '/_authenticated/pemeliharaan'
@@ -194,6 +206,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedKategoriRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/ketua': {
+      id: '/_authenticated/ketua'
+      path: '/ketua'
+      fullPath: '/ketua'
+      preLoaderRoute: typeof AuthenticatedKetuaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/laporan': {
       id: '/_authenticated/laporan'
       path: '/laporan'
@@ -228,6 +247,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedInventarisRoute: typeof AuthenticatedInventarisRoute
   AuthenticatedKategoriRoute: typeof AuthenticatedKategoriRoute
+  AuthenticatedKetuaRoute: typeof AuthenticatedKetuaRoute
   AuthenticatedLaporanRoute: typeof AuthenticatedLaporanRoute
   AuthenticatedLokasiRoute: typeof AuthenticatedLokasiRoute
   AuthenticatedPemeliharaanRoute: typeof AuthenticatedPemeliharaanRoute
@@ -237,6 +257,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedInventarisRoute: AuthenticatedInventarisRoute,
   AuthenticatedKategoriRoute: AuthenticatedKategoriRoute,
+  AuthenticatedKetuaRoute: AuthenticatedKetuaRoute,
   AuthenticatedLaporanRoute: AuthenticatedLaporanRoute,
   AuthenticatedLokasiRoute: AuthenticatedLokasiRoute,
   AuthenticatedPemeliharaanRoute: AuthenticatedPemeliharaanRoute,

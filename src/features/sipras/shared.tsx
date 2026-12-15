@@ -8,7 +8,7 @@ import {useAuth} from './auth';
 import {overviewOptions} from './data.functions';
 import {institutionName} from './demo';
 import {toast} from 'sonner';
-const nav=[{to:'/',label:'Dashboard',icon:LayoutDashboard},{to:'/inventaris',label:'Data Inventaris',icon:Package},{to:'/kategori',label:'Kategori',icon:Layers},{to:'/lokasi',label:'Lokasi',icon:MapPin},{to:'/pemeliharaan',label:'Pemeliharaan',icon:Wrench},{to:'/laporan',label:'Laporan',icon:FileText},{to:'/pengaturan',label:'Pengaturan',icon:Settings}] as const;
+const nav=[{to:'/',label:'Dashboard',icon:LayoutDashboard},{to:'/inventaris',label:'Data Inventaris',icon:Package},{to:'/kategori',label:'Kategori',icon:Layers},{to:'/lokasi',label:'Lokasi',icon:MapPin},{to:'/pemeliharaan',label:'Pemeliharaan',icon:Wrench},{to:'/ketua',label:'Laporan Ketua',icon:ShieldCheck},{to:'/laporan',label:'Laporan',icon:FileText},{to:'/pengaturan',label:'Pengaturan',icon:Settings}] as const;
 function Account(){const {data}=useSuspenseQuery(overviewOptions);return <div className="account"><div className="avatar">{data.profile?.display_name.slice(0,2).toUpperCase()??'AK'}</div><div><div className="account-name">{data.profile?.display_name}</div><div className="account-role">{data.role}</div></div><Button variant="ghost" size="icon" title="Keluar" aria-label="Keluar" onClick={async()=>{const {error}=await supabase.auth.signOut();if(error)toast.error(error.message);}}><LogOut/></Button></div>;}
 export function AppShell({children}:{children:ReactNode}){
  const {user}=useAuth();const [collapsed,setCollapsed]=useState(false);const [mobile,setMobile]=useState(false);const pathname=useRouterState({select:s=>s.location.pathname});const current=nav.find(n=>n.to===pathname)?.label??'Dashboard';

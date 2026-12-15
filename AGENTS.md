@@ -34,3 +34,4 @@ use the editor.
 - Read and mutate application data through authenticated server functions with RLS, with separate role checks for writes; never trust UI permissions.
 - Keep dashboard aggregates in a security-invoker database function and paginate list/export reads so totals do not stop at the API row cap.
 - Serve optional uploaded photos from private storage using signed URLs; store object paths, not expiring URLs.
+- Ketua-only pages are gated server-side by admin role plus a password sign-in (JWT amr) within 15 minutes; why: UI checks and OAuth sessions alone are not proof of re-entry.
