@@ -14,14 +14,17 @@ describe.skipIf(!url || !key || !ownerToken || !peerToken)('private SIPRAS media
   auth: {persistSession:false, autoRefreshToken:false, storageKey:`storage-test-${randomUUID()}`},
   ...(token ? {global:{headers:{Authorization:`Bearer ${token}`}}} : {}),
  });
- const owner = client(ownerToken);
- const peer = client(peerToken);
- const anonymous = client();
+ let owner: ReturnType<typeof client>;
+ let peer: ReturnType<typeof client>;
+ let anonymous: ReturnType<typeof client>;
  const path = `security-check-${randomUUID()}.png`;
  let inventoryId: string | undefined;
  let uploaded = false;
 
  beforeAll(async () => {
+  owner = client(ownerToken);
+  peer = client(peerToken);
+  anonymous = client();
   const {error} = await owner.storage.from('sipras-media').upload(path, new Uint8Array([137,80,78,71,13,10,26,10]), {contentType:'image/png'});
   expect(error).toBeNull();
   uploaded = true;
